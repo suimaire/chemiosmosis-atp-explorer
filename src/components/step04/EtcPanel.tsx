@@ -39,7 +39,7 @@ export function EtcPanel({ name, condition, preferences, paused, staticMode, fra
 
   const fallback = staticMode || mode !== '3d'
   const preset = presetKeyFor(condition)
-  const viewStatus = staticMode ? '정적 보기' : mode === 'fallback' ? '3D를 사용할 수 없어 정적 개념도를 표시합니다.' : mode === 'loading' ? '3D 모형 준비 중' : paused ? '움직임 일시정지' : ''
+  const viewStatus = staticMode ? '정적 보기' : mode === 'fallback' ? '3D 모형을 열지 못했어요. 개념도로 계속 살펴보거나 다른 브라우저에서 열어 보세요.' : mode === 'loading' ? '3D 모형을 열고 있어요.' : paused ? '움직임 일시정지' : ''
   const sceneDescription = frame.stage.title + '. ' + frame.stage.note
   const trends = [
     ['전자전달', 100 * state.electronFlowSpeed], ['H⁺ 기울기', frame.values.gradient], ['ATP 합성', frame.values.atp], ['산소 소비', frame.values.oxygen],
@@ -50,7 +50,7 @@ export function EtcPanel({ name, condition, preferences, paused, staticMode, fra
     data-leak-active={state.leakActive} data-leak-rate={state.protonLeakRate}
     data-rotation-speed={state.synthaseRotationSpeed} data-atp-rate={state.atpPulseRate}
     data-density={state.protonDensity} data-motion-intensity={state.motionIntensity} data-particle-budget={state.particleBudget}>
-    <header className="etc-panel-heading"><span className="etc-condition-letter">{name}</span><div><span>조건 {name}</span><h4>{preset ? presets[preset].label : '사용자 조절 조건'}</h4></div><span className="etc-render-label">{fallback ? '정적 개념도' : lowDetail || preferences.compact ? '3D (간략)' : '3D'}</span></header>
+    <header className="etc-panel-heading"><span className="etc-condition-letter">{name}</span><div><span>조건 {name}</span><h4>{preset ? presets[preset].label : '직접 바꾼 조건'}</h4></div><span className="etc-render-label">{fallback ? '정적 개념도' : lowDetail || preferences.compact ? '3D (간략)' : '3D'}</span></header>
     <div className="etc-scene" role="img" aria-label={`조건 ${name}: 미토콘드리아 내막. ${sceneDescription}`}>
       <canvas ref={canvas} className={fallback ? 'etc-canvas-hidden' : ''} aria-hidden="true" />
       <EtcDiagram state={state} fallback={fallback} />

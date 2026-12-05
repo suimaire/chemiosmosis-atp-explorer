@@ -13,7 +13,7 @@ export function GlycolysisMap() {
     <PathwayFilters options={filters} value={filter} onChange={setFilter} label="해당과정 강조" />
     <p className="filter-status" role="status">{focusText[filter as keyof typeof focusText]}</p>
     <p className="pathway-scroll-hint">↔ 그림 안에서 좌우로 스크롤하면 전체 경로를 볼 수 있습니다.</p>
-    <div className="pathway-desktop"><Figure title="해당과정 10반응 지도" description="과당-1,6-이중인산이 G3P와 DHAP로 갈라진다. DHAP도 G3P로 전환되므로 포도당 한 분자당 06–10 반응은 두 번씩 일어난다. 번호를 선택하면 해당 반응의 효소와 생성물을 볼 수 있다." height={620}>
+    <div className="pathway-desktop"><Figure title="해당과정 10반응 지도" description="과당-1,6-이중인산이 G3P와 DHAP로 갈라진다. DHAP도 G3P로 전환되므로 포도당 한 분자당 06–10 반응은 두 번씩 일어난다. 번호를 눌러 각 반응의 효소와 생성물을 살펴보세요." height={620}>
       <text x={24} y={24} className="phase-label">ENERGY INVESTMENT / ATP 2 투자</text>
       <text x={550} y={24} className="phase-label">ENERGY PAYOFF / 모든 물질과 반응 ×2</text>
       <path d="M509 45 V586" className="phase-divider" />

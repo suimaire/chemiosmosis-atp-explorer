@@ -121,7 +121,7 @@ test('concept model keyboard, reduced motion and context-loss fallback', async (
   await expect(model.locator('canvas')).toHaveAttribute('data-electron-particles','0')
   await model.locator('canvas').evaluate((el: HTMLCanvasElement) => el.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext())
   await expect(model).toHaveAttribute('data-render-mode','fallback')
-  await expect(model.getByRole('status')).toContainText('정적 그림')
+  await expect(model.getByRole('status')).toContainText('그림으로 계속 살펴보거나')
   await expect(model.getByTestId('electron-path')).toHaveCount(0)
   await expect(model.getByTestId('atp-path')).toBeVisible()
 })

@@ -26,7 +26,7 @@ export function TcaCycleMap({ onOpenEtc }: { onOpenEtc: () => void }) {
     <PathwayFilters options={filters} value={filter} onChange={setFilter} label="TCA 강조" />
     <p className="filter-status" role="status">{focusText[filter as keyof typeof focusText]}{turns === 2 ? ' / 산물 수지 ×2' : ''}</p>
     <p className="pathway-scroll-hint">↔ 그림 안에서 좌우로 스크롤하면 전체 경로를 볼 수 있습니다.</p>
-    <div className="pathway-desktop"><Figure title="TCA 8단계 원형 경로" description="반응 번호는 시계 방향으로 증가한다. 탄소 수는 분자당 값이며, 두 회전을 선택하면 산물 수지가 두 배가 된다." height={600}>
+    <div className="pathway-desktop"><Figure title="TCA 8단계 원형 경로" description="번호를 따라 시계 방향으로 살펴보세요. 탄소 수는 분자 1개 기준이에요. 2회전을 고르면 산물 수지가 2배가 돼요." height={600}>
       <ellipse cx={500} cy={283} rx={297} ry={219} className="tca-guide" />
       <text x={500} y={245} textAnchor="middle" className="cycle-title">TCA CYCLE</text>
       <text x={500} y={277} textAnchor="middle">{turns === 1 ? '1 turn / Acetyl-CoA 1' : '2 turns / Glucose 1 equivalent'}</text>

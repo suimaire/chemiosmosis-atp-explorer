@@ -64,7 +64,7 @@ for (const size of sizes) {
     // Slider combinations update the scene, rather than merely switching preset animations.
     await page.getByRole('slider', { name: 'B / ADP 가용성', exact: true }).fill('0')
     await expect(b).toHaveAttribute('data-atp-rate', '0')
-    await expect(b.getByRole('heading')).toHaveText('사용자 조절 조건')
+    await expect(b.getByRole('heading')).toHaveText('직접 바꾼 조건')
     await expect(page.getByLabel('B 산화적 ATP 합성 속도', { exact: true })).toHaveText('0.0')
     expect(errors).toEqual([])
   })
@@ -266,7 +266,7 @@ test('WebGL unavailable falls back and still updates graphs and independent A/B 
   const a = page.getByTestId('etc-panel-a'), b = page.getByTestId('etc-panel-b')
   await expect(a).toHaveAttribute('data-render-mode', 'fallback')
   await expect(b).toHaveAttribute('data-render-mode', 'fallback')
-  await expect(a.getByRole('status')).toContainText('3D를 사용할 수 없어')
+  await expect(a.getByRole('status')).toContainText('3D 모형을 열지 못했어요')
   await page.getByRole('combobox', { name: '조건 B 처리', exact: true }).selectOption('leak')
   await expect(b.getByTestId('leak-path')).toBeVisible()
   await expect(a).toHaveAttribute('data-density', String(relativeState(normal).gradient / 100))

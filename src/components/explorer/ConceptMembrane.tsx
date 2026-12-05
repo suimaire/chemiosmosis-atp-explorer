@@ -54,7 +54,7 @@ export function ConceptMembrane({ paths, context = 'mito' }: { paths: PathVisibi
       {context === 'plant' ? <ThylakoidLabels paths={paths} fallback={mode !== '3d'} /> : <ConceptLabels paths={paths} fallback={mode !== '3d'} />}
     </div>
     <div className="concept-legend">{context === 'plant' && <span className="light-key">〰 광계가 흡수하는 빛</span>}<span className="electron-key">● 전자 전달</span><span className="proton-key">● H⁺ 이동</span><span className="atp-key">{text.atp}</span></div>
-    {(mode !== '3d' || preferences.reducedMotion || paused) && <p className="concept-status" role="status">{mode === 'fallback' ? '3D를 사용할 수 없어 정적 그림을 표시합니다.' : preferences.reducedMotion ? '동작 줄이기 설정으로 정지됨' : paused ? '움직임 일시정지' : '3D 모형 준비 중'}</p>}
+    {(mode !== '3d' || preferences.reducedMotion || paused) && <p className="concept-status" role="status">{mode === 'fallback' ? '3D 모형을 열지 못했어요. 그림으로 계속 살펴보거나 다른 브라우저에서 열어 보세요.' : preferences.reducedMotion ? '동작 줄이기 설정으로 정지됨' : paused ? '움직임 일시정지' : '3D 모형을 열고 있어요.'}</p>}
   </section>
 }
 

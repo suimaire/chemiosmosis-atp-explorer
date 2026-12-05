@@ -32,7 +32,7 @@ export function Photosynthesis({ mark }: { mark: (key: ProgressKey) => void }) {
     <section className="summary-section"><h2>광합성 전체 요약</h2><div className="table-scroll stack-table" tabIndex={0} role="region" aria-label="광합성 요약 표"><table><thead><tr>{['단계', '위치', '주요 입력', '주요 출력', 'H⁺ 기울기와의 관계'].map(v => <th key={v}>{v}</th>)}</tr></thead><tbody><tr><th scope="row">비순환적 전자 흐름</th><td data-label="위치">틸라코이드 막</td><td data-label="주요 입력">빛, H₂O, NADP⁺, ADP + Pi</td><td data-label="주요 출력">O₂, NADPH, ATP</td><td data-label="H⁺ 기울기와의 관계">내강에 H⁺ 축적, ATP 합성에 사용</td></tr><tr><th scope="row">순환적 전자 흐름</th><td data-label="위치">틸라코이드 막</td><td data-label="주요 입력">빛, ADP + Pi</td><td data-label="주요 출력">ATP 합성<br />NADPH와 O₂ 순생성 없음</td><td data-label="H⁺ 기울기와의 관계">PSI 중심 순환으로 기울기 형성에 기여</td></tr><tr><th scope="row">캘빈 회로</th><td data-label="위치">{photoFacts.calvinLocation}</td><td data-label="주요 입력">CO₂, ATP, NADPH</td><td data-label="주요 출력">순 G3P, ADP + Pi, NADP⁺</td><td data-label="H⁺ 기울기와의 관계">기울기에서 얻은 ATP를 소비</td></tr></tbody></table></div></section>
     <Bridge />
     <Quiz questions={photosynthesisQuestions} onComplete={() => mark('photosynthesisQuizCompleted')} />
-    <div className="lesson-end"><button className="button primary" onClick={() => { mark('photosynthesisViewed'); setViewed(true) }}>{viewed ? '✓ 학습 확인 완료' : '✓ 광합성 학습 확인'}</button><a className="button" href="#/explorer">화학삼투 탐색기 →</a></div>
+    <div className="lesson-end"><button className="button primary" onClick={() => { mark('photosynthesisViewed'); setViewed(true) }}>{viewed ? '✓ 학습을 마쳤어요' : '광합성 학습 마치기'}</button><a className="button" href="#/explorer">화학삼투 탐색기 →</a></div>
   </>
 }
 function PhotoOverview({ mode }: { mode: string }) {
