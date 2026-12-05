@@ -9,7 +9,7 @@ import { TcaCycleMap as AdvancedTca } from './components/TcaCycleMap'
 import { BasicGlycolysis, BasicPyruvateOxidation, BasicTca } from './components/BasicRespirationPathways'
 import './components/RespirationPathways.css'
 
-const modeHints = ['효소 이름과 10단계 반응까지 보기', '효소 복합체의 3단계 보기', '8단계 반응과 전자 운반까지 보기']
+const modeHints = ['효소 이름과 10단계 반응까지 보기', '효소 복합체의 세 단계까지 보기', '8단계 반응과 전자 운반까지 보기']
 export function Respiration({ mark }: { mark: (key: ProgressKey) => void }) {
   const [step, setStep] = useState(0)
   const [viewed, setViewed] = useState(false)
@@ -30,7 +30,7 @@ export function Respiration({ mark }: { mark: (key: ProgressKey) => void }) {
     </section>
     <section className="summary-section"><h2>세포호흡 전체 요약</h2><p className="quiet">포도당 1분자 기준. TCA 회로에서 효소 결합 FADH₂가 전자를 전달하면 유비퀴논이 환원된다. 두 표기는 같은 전자쌍을 가리킨다.</p><div className="table-scroll stack-table" tabIndex={0} role="region" aria-label="세포호흡 요약 표"><table><thead><tr>{['단계', '위치', '주요 입력', '주요 출력', 'ATP 생성 방식', '화학삼투와의 관계'].map(v => <th key={v}>{v}</th>)}</tr></thead><tbody>{respirationSteps.map(s => <tr key={s.title}><th scope="row">{s.title}</th><td data-label="위치">{s.location}</td><td data-label="주요 입력">{s.input}</td><td data-label="주요 출력">{s.output}</td><td data-label="ATP 생성 방식">{s.method}</td><td data-label="화학삼투와의 관계">{s.relation}</td></tr>)}</tbody></table></div></section>
     <Quiz questions={respirationQuestions} onComplete={() => mark('respirationQuizCompleted')} />
-    <div className="lesson-end"><button className="button primary" onClick={() => { mark('respirationViewed'); setViewed(true) }}>{viewed ? '✓ 학습을 마쳤어요' : '세포호흡 학습 마치기'}</button><a className="button" href="#/photosynthesis">광합성 →</a><a href="#/explorer">탐색기로 이동 →</a></div>
+    <div className="lesson-end"><button className="button primary" onClick={() => { mark('respirationViewed'); setViewed(true) }}>{viewed ? '✓ 학습 확인 완료' : '✓ 세포호흡 학습 확인'}</button><a className="button" href="#/photosynthesis">광합성 →</a><a href="#/explorer">탐색기로 이동 →</a></div>
   </>
 }
 function RespirationOverview({ step }: { step: number }) {

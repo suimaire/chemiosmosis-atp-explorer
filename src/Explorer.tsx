@@ -53,7 +53,7 @@ export function Explorer() {
       {module === 1 && <GradientLesson gradient={gradient} setGradient={setGradient} />}
       {module === 2 && <CouplingLesson gradient={gradient} ratio={ratio} requirement={requirement} setRatio={setRatio} setRequirement={setRequirement} onGradient={() => setModule(1)} />}
       {module === 3 && <>
-        <p className="step-lead">A와 B에 적용할 조건을 각각 골라 보세요. 그림 아래에서 변수도 하나씩 바꿀 수 있어요.</p>
+        <p className="step-lead">A와 B의 처리 조건을 선택하세요. 개별 변수는 각 그림 아래에서 조절할 수 있습니다.</p>
         <EtcComparison3D a={a} b={b} aSource={aSource} bSource={bSource} controls={{
           A: { preset: <PresetPicker name="A" value={a} setValue={v => { setASource('preset'); setA(v) }} />, adjust: <ConditionControls name="A" value={a} setValue={v => { setASource('slider'); setA(v) }} /> },
           B: { preset: <PresetPicker name="B" value={b} setValue={v => { setBSource('preset'); setB(v) }} />, adjust: <ConditionControls name="B" value={b} setValue={v => { setBSource('slider'); setB(v) }} /> },
@@ -74,7 +74,7 @@ export function Explorer() {
   </>
 }
 function PresetPicker({ name, value, setValue }: { name: string; value: Condition; setValue: (v: Condition) => void }) {
-  return <label className="preset-picker"><span><b className={`preset-letter preset-letter-${name.toLowerCase()}`}>{name}</b> 처리 조건</span><select aria-label={`조건 ${name} 처리`} value={presetKeyFor(value) ?? 'custom'} onChange={e => setValue({ ...presets[e.target.value as PresetKey].condition })}><option value="custom" disabled>직접 바꾼 조건</option>{Object.entries(presets).map(([key, p]) => <option key={key} value={key}>{p.label}</option>)}</select></label>
+  return <label className="preset-picker"><span><b className={`preset-letter preset-letter-${name.toLowerCase()}`}>{name}</b> 처리 조건</span><select aria-label={`조건 ${name} 처리`} value={presetKeyFor(value) ?? 'custom'} onChange={e => setValue({ ...presets[e.target.value as PresetKey].condition })}><option value="custom" disabled>사용자 조절 조건</option>{Object.entries(presets).map(([key, p]) => <option key={key} value={key}>{p.label}</option>)}</select></label>
 }
 function ConditionControls({ name, value, setValue }: { name: string; value: Condition; setValue: (v: Condition) => void }) {
   return <section className="condition" aria-label={`조건 ${name}`}><h3>조건 {name} 세부 조절</h3><div className="condition-sliders"><Range label={`${name} / 전자전달 입력`} min={0} max={1} step={0.05} value={value.input} onChange={v => setValue({ ...value, input: v })} /><Range label={`${name} / ATP 합성 경로 활성`} min={0} max={1} step={0.01} value={value.synthase} onChange={v => setValue({ ...value, synthase: v })} /><Range label={`${name} / H⁺ 누출 전도도`} min={0.02} max={2} step={0.01} value={value.leak} onChange={v => setValue({ ...value, leak: v })} /><Range label={`${name} / ADP 가용성`} min={0} max={1} step={0.05} value={value.adp} onChange={v => setValue({ ...value, adp: v })} /></div></section>
@@ -91,5 +91,5 @@ function Inference() {
     { key: 'inhibited' as const, reason: 'ATP 합성효소를 통한 H⁺ 이동이 감소하면 ATP 합성 속도는 낮아지고 기울기는 커진다. 이 기울기에 맞서 H⁺를 수송해야 하므로 전자전달과 산소 소비도 감소한다.' },
     { key: 'reduced' as const, reason: '전자전달 입력이 감소하면 O₂로 전달되는 전자와 막사이공간으로 수송되는 H⁺가 모두 줄어든다. 그 결과 산소 소비, 기울기, ATP 합성 속도가 함께 감소한다.' },
   ]
-  return <><p className="step-lead">산소 소비, H⁺ 기울기, ATP 합성 속도를 비교해 보세요. 각 조건에 어떤 처리를 했을까요?</p><p className="note">각 조건에서 산소와 호흡 기질은 충분하다. 정상 조건에서 변수 하나만 바꾼 뒤 정상상태를 비교했다.</p><div className="inference-cases">{cases.map((c, i) => <section className="data-case" key={i}><h3>가상 조건 {i + 1}</h3><Results values={[relativeState(presets[c.key].condition)]} masked /><div className="quiz-options">{(['inhibited', 'leak', 'reduced'] as const).map(key => <button key={key} aria-pressed={answers[i] === key} onClick={() => setAnswers({ ...answers, [i]: key })}>{presets[key].label}</button>)}</div>{answers[i] && <p className={`feedback ${answers[i] === c.key ? 'correct' : 'retry'}`} role="status"><strong>{answers[i] === c.key ? '맞았어요.' : '설명을 읽고 다시 골라 보세요.'}</strong> {c.reason}</p>}</section>)}</div></>
+  return <><p className="step-lead">산소 소비, H⁺ 기울기, ATP 합성 속도를 근거로 각 조건의 처리를 선택하세요.</p><p className="note">각 조건에서 산소와 호흡 기질은 충분하다. 정상 조건에서 변수 하나만 바꾼 뒤 정상상태를 비교했다.</p><div className="inference-cases">{cases.map((c, i) => <section className="data-case" key={i}><h3>가상 조건 {i + 1}</h3><Results values={[relativeState(presets[c.key].condition)]} masked /><div className="quiz-options">{(['inhibited', 'leak', 'reduced'] as const).map(key => <button key={key} aria-pressed={answers[i] === key} onClick={() => setAnswers({ ...answers, [i]: key })}>{presets[key].label}</button>)}</div>{answers[i] && <p className={`feedback ${answers[i] === c.key ? 'correct' : 'retry'}`} role="status"><strong>{answers[i] === c.key ? '정답입니다.' : '오답입니다.'}</strong> {c.reason}</p>}</section>)}</div></>
 }
