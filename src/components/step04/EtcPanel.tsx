@@ -39,7 +39,7 @@ export function EtcPanel({ name, condition, preferences, paused, staticMode, fra
 
   const fallback = staticMode || mode !== '3d'
   const preset = presetKeyFor(condition)
-  const viewStatus = staticMode ? '정적 보기' : mode === 'fallback' ? '3D 모형을 열지 못했어요. 개념도로 계속 살펴보거나 다른 브라우저에서 열어 보세요.' : mode === 'loading' ? '3D 모형을 열고 있어요.' : paused ? '움직임 일시정지' : ''
+  const viewStatus = staticMode ? '정적 보기' : mode === 'fallback' ? '3D 모형을 열지 못했어요. 정적 개념도로 살펴보거나 다른 브라우저에서 열어 보세요.' : mode === 'loading' ? '3D 모형을 열고 있어요.' : paused ? '움직임 일시정지' : ''
   const sceneDescription = frame.stage.title + '. ' + frame.stage.note
   const trends = [
     ['전자전달', 100 * state.electronFlowSpeed], ['H⁺ 기울기', frame.values.gradient], ['ATP 합성', frame.values.atp], ['산소 소비', frame.values.oxygen],
